@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super-Eroi Digitali: Siguranța Online (Dark Mode - Text Alb)</title>
+    
+    <style>
+        :root {
+            --culoare-fundal-principal: #1A202C; /* Gri închis (Dark Mode) */
+            --culoare-fundal-secundar: #2D3748; /* Gri mediu pentru container */
+            --culoare-text-deschis: #FFFFFF;    /* ALB PUR (pentru TOT textul) */
+            --culoare-accent-primar: #004D40;   /* TEAL SCURT/ÎNCHIS */
+            --culoare-accent-secundar: #F6E05E; /* Galben Lămâie (Atenție - pentru borduri) */
+            --culoare-accent-actiune: #E53E3E;  /* Roșu de Acțiune/Buton */
+
+            /* NOILE CULORI PENTRU FEEDBACK-UL SCORULUI */
+            --culoare-scor-perfect: #FFFFFF;    /* **ALB PUR (pentul scor 6/6)** */
+            --culoare-scor-mediu: #F6E05E;      /* Galben Lămâie (Accent) */
+            --culoare-scor-slab: #E53E3E;       /* Roșu (Acțiune) */
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--culoare-fundal-principal);
+            color: var(--culoare-text-deschis); 
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--culoare-accent-primar); 
+            color: var(--culoare-text-deschis); 
+            padding: 35px 0;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+        h1, h2, h3 { 
+            color: var(--culoare-text-deschis); 
+            font-weight: bold;
+        }
+        h1 { font-size: 2.5em; margin-bottom: 5px; }
+        h2 {
+            border-bottom: 3px solid var(--culoare-accent-secundar);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 1.8em;
+        }
+        h3 {
+            font-size: 1.3em;
+            margin-top: 25px;
+        }
+        nav {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #4A5568; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--culoare-text-deschis); 
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px; 
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        nav a:hover {
+            background-color: #646b7a;
+            transform: translateY(-2px);
+        }
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: var(--culoare-fundal-secundar);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); 
+        }
+        .quiz-question, .regula-card {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #4A5568; 
+            border-radius: 8px;
+            background-color: #2D3748; 
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .regula-card {
+            border-left: 5px solid var(--culoare-accent-primar);
+        }
+        .quiz-question:hover, .regula-card:hover {
+             box-shadow: 0 4px 15px rgba(0, 77, 64, 0.5); 
+             transform: translateY(-2px);
+        }
+        .quiz-question p, .regula-card ul {
+            color: var(--culoare-text-deschis); 
+        }
+        .regula-card ul {
+            list-style-type: '⚡️ '; 
+            padding-left: 20px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--culoare-accent-actiune);
+            color: var(--culoare-text-deschis);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background-color: #C53030;
+            transform: scale(0.99);
+        }
+        #rezultate {
+            margin-top: 25px;
+            padding: 25px;
+            text-align: center;
+            background-color: #38A169; 
+            color: var(--culoare-text-deschis);
+            border-radius: 8px;
+            border: 1px solid #90EE90;
+            display: none;
+        }
+        #scorFinal {
+            font-size: 2.2em;
+            font-weight: bold;
+            /* Culoarea va fi setată din JavaScript */
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: var(--culoare-text-deschis); 
+            background-color: #1A202C;
+            margin-top: 40px;
+            border-top: 1px solid #4A5568;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Super-Eroi Digitali: Navighează Sigur Online! 🛡️</h1>
+        <p>Află regulile secrete pentru a fi în siguranță pe internet! Ești gata de misiune?</p>
+    </header>
+
+    <nav>
+        <a href="#quiz">Testează-ți Puterile (Quiz)</a>
+        <a href="#reguli">Află Regulile</a>
+        <a href="#parinti">Resurse pentru Părinți</a>
+        <a href="#despre-creator">Despre Noi</a>
+    </nav>
+
+    <div class="container" id="quiz">
+        <h2>Testează-ți Puterile (Quiz) 🧠</h2>
+        <p>Răspunde la întrebări pentru a vedea cât de bine știi să fii un Super-Erou Digital!</p>
+
+        <form id="digital-quiz">
+            
+            <div class="quiz-question">
+                <p><strong>1. E bine să dai parola contului tău prietenului tău cel mai bun?</strong></p>
+                <label>
+                    <input type="radio" name="intrebare1" value="da" required> Da
+                </label>
+                <label>
+                    <input type="radio" name="intrebare1" value="nu"> Nu
+                </label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>2. Ce faci dacă cineva pe internet îți cere o poză?</strong></p>
+                <label>
+                    <input type="radio" name="intrebare2" value="trimiti" required> a) Îi trimiți imediat.
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare2" value="spui_adult"> b) Spui imediat unui <strong>părinte</strong> sau unui adult de încredere.
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare2" value="secret"> c) Îi trimiți, dar păstrezi secretul.
+                </label>
+            </div>
+            
+            <div class="quiz-question">
+                <p><strong>3. Un joc online îți cere adresa ta de acasă. E ok să o scrii?</strong></p>
+                <label>
+                    <input type="radio" name="intrebare3" value="da" required> Da
+                </label>
+                <label>
+                    <input type="radio" name="intrebare3" value="nu"> Nu
+                </label>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>4. Primești o cerere de prietenie de la un necunoscut. Ce faci?</strong></p>
+                <label>
+                    <input type="radio" name="intrebare4" value="accepti" required> a) Îl accepți, poate e un prieten nou.
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare4" value="ignori"> b) Îl ignori și blochezi (dacă e suspicios).
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare4" value="intrebi"> c) Îl întrebi cine e înainte să-l accepți.
+                </label>
+            </div>
+            
+             <div class="quiz-question">
+                <p><strong>5. Un prieten este rău online (cyberbullying) cu un alt copil. Ce faci?</strong></p>
+                <label>
+                    <input type="radio" name="intrebare5" value="razi" required> a) Râzi, e doar o glumă.
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare5" value="spui_adult"> b) Spui imediat unui adult de încredere (părinte/profesor).
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare5" value="te_prefaci"> c) Te prefaci că nu vezi.
+                </label>
+            </div>
+
+             <div class="quiz-question">
+                <p><strong>6. Ce fel de parolă este cea mai sigură?</strong></p>
+                <label>
+                    <input type="radio" name="intrebare6" value="pisica" required> a) `pisica`
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare6" value="AnaAreMere" required> b) `AnaAreMere`
+                </label><br>
+                <label>
+                    <input type="radio" name="intrebare6" value="parola_complexa"> c) `P1s!c@m3a5#`
+                </label>
+            </div>
+            
+
+            <button type="submit">Finalizează Misiunea!</button>
+        </form>
+
+        <div id="rezultate">
+            <h3>Rezultatele Misiunii Tale:</h3>
+            <p>Ai răspuns corect la <span id="scorFinal">0</span> din 6 întrebări!</p>
+            <p id="mesajFeedback"></p>
+        </div>
+    </div>
+    
+    <div class="container" id="reguli">
+        <h2>Reguli Secrete pentru Super-Eroi Digitali</h2>
+        <p>Citește și memorează aceste 4 reguli de aur. Ele te vor ajuta să fii un campion al siguranței online! 💪</p>
+        
+        <div class="regula-card">
+            <h3>Regula 1: Parola Ta e o Comoară! 🔑</h3>
+            <ul>
+                <li>O parolă bună este ca un seif: <strong>lungă, cu litere mari, mici și simboluri</strong> (`#@123!`).</li>
+                <li><strong>NU da parola nimănui</strong>, nici măcar prietenului tău cel mai bun. Parola e doar pentru tine și părinții tăi!</li>
+                <li>Schimbă parola dacă simți că nu mai e secretă.</li>
+            </ul>
+        </div>
+
+        <div class="regula-card">
+            <h3>Regula 2: Prietenii Necunoscuți Rămân Necunoscuți! 🚫</h3>
+            <ul>
+                <li><strong>Nu accepta cereri de prietenie</strong> sau mesaje de la oameni pe care nu-i cunoști în viața reală.</li>
+                <li>Dacă cineva te face să te simți ciudat sau speriat, <strong>blocază-l imediat</strong> și vorbește cu un adult.</li>
+            </ul>
+        </div>
+
+        <div class="regula-card">
+            <h3>Regula 3: Nu Trimite Nimic Personal! 🤫</h3>
+            <ul>
+                <li><strong>Adresa, școala, numărul de telefon și pozele tale personale</strong> sunt informații PRIVATE.</li>
+                <li>Nu le posta și nu le trimite nimănui pe internet. Odată trimise, nu le mai poți lua înapoi.</li>
+            </ul>
+        </div>
+        
+        <div class="regula-card">
+            <h3>Regula 4: Fii Amabil și Cere Ajutor! 🆘</h3>
+            <ul>
+                <li>Comportă-te frumos online, așa cum te comporți în parc. Nu fi rău cu nimeni (fără *cyberbullying*).</li>
+                <li>Dacă ai o problemă, dacă vezi ceva ciudat sau dacă cineva te supără, <strong>spune imediat unui adult de încredere</strong>!</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="container" id="parinti">
+        <h2>Resurse pentru Părinți</h2>
+        <p>Secțiune cu sfaturi și link-uri utile pentru adulți despre cum să supravegheze și să educe copiii în mediul online. 👨‍👩‍👧‍👦</p>
+        <div class="regula-card">
+            <h3>Sfaturi rapide pentru părinți:</h3>
+            <ul>
+                <li><strong>Comunicați deschis:</strong> Încurajați copilul să vă povestească despre activitatea sa online.</li>
+                <li><strong>Stabiliți limite:</strong> Deciziți împreună cât timp petreceți pe internet și ce site-uri vizitați.</li>
+                <li><strong>Folosiți setări de confidențialitate:</strong> Asigurați-vă că toate conturile copilului au setările de confidențialitate maxime.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container" id="despre-creator">
+        <h2>Despre Mine și Acest Site</h2>
+        <p>
+            Eu am creat acest site ca un proiect de <strong>dezvoltare personală</strong>, având ca scop promovarea <strong>siguranței digitale</strong> într-un mod prietenos și educativ pentru fiecare copil. 
+            <strong>Misiunea mea</strong> este să ofer copiilor instrumentele necesare pentru a naviga în siguranță pe internet, transformându-i în adevărați Super-Eroi Digitali!
+        </p>
+        <p>Pentru sugestii sau feedback, vă rog să mă contactați (aici ar putea fi adăugat un link de contact sau o adresă de email). Mulțumesc!</p>
+    </div>
+    
+    <footer>
+        <p>Proiect creat cu scop educațional. © 2025 Super-Eroi Digitali. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        // Răspunsurile Corecte
+        const raspunsuriCorecte = {
+            intrebare1: 'nu',              
+            intrebare2: 'spui_adult',      
+            intrebare3: 'nu',              
+            intrebare4: 'ignori',          
+            intrebare5: 'spui_adult',      
+            intrebare6: 'parola_complexa'  
+        };
+
+        const form = document.getElementById('digital-quiz');
+        const rezultateDiv = document.getElementById('rezultate');
+        const scorFinalSpan = document.getElementById('scorFinal');
+        const mesajFeedback = document.getElementById('mesajFeedback');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            let scor = 0;
+            const totalIntrebari = Object.keys(raspunsuriCorecte).length;
+
+            const formData = new FormData(form);
+            
+            // Verifică scorul
+            for (const [numeIntrebare, raspunsUtilizator] of formData.entries()) {
+                if (raspunsuriCorecte.hasOwnProperty(numeIntrebare)) {
+                    if (raspunsUtilizator === raspunsuriCorecte[numeIntrebare]) {
+                        scor++;
+                    }
+                }
+            }
+
+            // Stabilește culoarea și mesajul pe baza scorului
+            let culoareScor = '';
+            let mesaj = '';
+
+            if (scor === totalIntrebari) { // 6/6
+                culoareScor = 'var(--culoare-scor-perfect)'; // **ALB**
+                mesaj = "Felicitări! Ești un Super-Erou Digital perfect! 🦸‍♂️";
+            } else if (scor >= 3 && scor <= 5) { // 3, 4, 5
+                culoareScor = 'var(--culoare-scor-mediu)'; // Galben
+                mesaj = "Bravo! Ai cunoștințe bune, dar mai ai câteva puteri de antrenat!";
+            } else { // 0, 1, 2
+                culoareScor = 'var(--culoare-scor-slab)'; // Roșu
+                mesaj = "Trebuie să ne întoarcem la regulile de aur. Nu te îngrijora, ești pe cale să devii un erou!";
+            }
+            
+            // Aplică stilurile
+            scorFinalSpan.textContent = scor;
+            scorFinalSpan.style.color = culoareScor;
+            mesajFeedback.textContent = mesaj; 
+            
+            // Afișează secțiunea de rezultate
+            rezultateDiv.style.display = 'block';
+
+            // Mute utilizatorul în jos, la rezultate
+            rezultateDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
